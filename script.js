@@ -517,6 +517,10 @@ function showToast(message) {
 
     modalImg.src = data.image;
     modalImg.alt = `${data.title} preview`;
+    modalImg.classList.toggle(
+      'project-img--recolor',
+      projectKey === 'hopeforward' || projectKey === 'responsive-ui'
+    );
     modalBadge.textContent = data.badge;
     modalCode.textContent = data.code;
     modalTitle.textContent = data.title;
