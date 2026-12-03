@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Maaz Ahmad - BS Software Engineer (Islamia College Peshawar) & Aspiring MERN Stack Developer. Portfolio showcasing skills, projects, and education." />
-  <meta name="keywords" content="Maaz Ahmad, Software Engineer, MERN Stack Developer, Web Developer, Portfolio" />
+  <meta name="description" content="Maaz Ahmad — Software Engineer & Web Developer crafting modern, creative, and user-friendly web experiences." />
+  <meta name="keywords" content="Maaz Ahmad, Software Developer, Web Developer, HTML5, CSS3, JavaScript, Bootstrap, Portfolio" />
   <meta name="author" content="Maaz Ahmad" />
-  <title>Maaz Ahmad | MERN Stack Developer</title>
+  <meta name="theme-color" content="#000000" />
+  <title>Maaz Ahmad | Software Developer &amp; Creative Web Engineer</title>
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts: Condensed Display + Geometric Sans + Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
@@ -21,683 +22,916 @@
 </head>
 <body class="preloader-active">
 
-  <!-- ===== PRELOADER ===== -->
-  <div class="preloader" id="preloader">
-    <div class="preloader-content">
-      <div class="preloader-logo">
-        <span class="logo-bracket">&lt;</span>Maaz<span class="logo-dot">.</span>dev<span class="logo-bracket">/&gt;</span>
+  <!-- Custom Animated Cursor (Desktop) -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Subtle Editorial Grain & Grid Layer -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- ===== CINEMATIC PRELOADER ===== -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-top">
+        <span class="preloader-tag">PORTFOLIO // 2026</span>
+        <span class="preloader-counter" id="preloaderCounter">00%</span>
       </div>
-      <div class="preloader-spinner-wrap">
-        <div class="preloader-spinner"></div>
+      <div class="preloader-brand">
+        <span class="brand-bracket">&lt;</span>MAAZ<span class="brand-accent">.DEV</span><span class="brand-bracket">/&gt;</span>
+      </div>
+      <div class="preloader-bar-track">
+        <div class="preloader-bar-fill" id="preloaderBar"></div>
       </div>
     </div>
   </div>
 
   <!-- ===== NAVIGATION ===== -->
-  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <header class="navbar" id="navbar">
     <div class="nav-container">
-      <a href="#home" class="nav-logo" aria-label="Maaz Ahmad Home">
-        <span class="logo-bracket">&lt;</span>Maaz<span class="logo-dot">.</span>dev<span class="logo-bracket">/&gt;</span>
+      <a href="#home" class="nav-logo" data-cursor="TOP" aria-label="Maaz Ahmad Home">
+        <span class="brand-bracket">&lt;</span>MAAZ<span class="brand-accent">.DEV</span><span class="brand-bracket">/&gt;</span>
       </a>
-      <ul class="nav-links" id="navLinks" role="list">
-        <li><a href="#home" class="nav-link active">Home</a></li>
-        <li><a href="#about" class="nav-link">About</a></li>
-        <li><a href="#skills" class="nav-link">Skills</a></li>
-        <li><a href="#projects" class="nav-link">Projects</a></li>
-        <li><a href="#education" class="nav-link">Education</a></li>
-        <li><a href="#certificates" class="nav-link">Certificates</a></li>
-        <li><a href="#contact" class="nav-link">Contact</a></li>
+
+      <nav class="nav-menu" aria-label="Main navigation">
+        <ul class="nav-links" id="navLinks" role="list">
+          <li><a href="#home" class="nav-link active" data-index="01">Home</a></li>
+          <li><a href="#about" class="nav-link" data-index="02">About</a></li>
+          <li><a href="#skills" class="nav-link" data-index="03">Skills</a></li>
+          <li><a href="#projects" class="nav-link" data-index="04">Projects</a></li>
+          <li><a href="#journey" class="nav-link" data-index="05">Journey</a></li>
+          <li><a href="#contact" class="nav-link" data-index="06">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="status-pill" data-cursor="HIRE">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Available</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Fullscreen Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <span class="mobile-drawer-label">// NAVIGATION</span>
+      <ul class="mobile-nav-list" role="list">
+        <li><a href="#home" class="mobile-nav-link"><span>01</span> Home</a></li>
+        <li><a href="#about" class="mobile-nav-link"><span>02</span> About</a></li>
+        <li><a href="#skills" class="mobile-nav-link"><span>03</span> Skills</a></li>
+        <li><a href="#projects" class="mobile-nav-link"><span>04</span> Projects</a></li>
+        <li><a href="#journey" class="mobile-nav-link"><span>05</span> Journey</a></li>
+        <li><a href="#contact" class="mobile-nav-link"><span>06</span> Contact</a></li>
       </ul>
-      <button class="hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="navLinks">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
-
-
-  <!-- ===== HERO SECTION ===== -->
-  <section class="hero" id="home" aria-label="Hero section">
-    <div class="hero-bg-grid"></div>
-    <div class="hero-container">
-      <div class="hero-text reveal">
-        <p class="hero-greeting">👋 Hello, I'm</p>
-        <h1 class="hero-name">Maaz Ahmad</h1>
-        <div class="hero-title-wrapper">
-          <span class="hero-title-static">I'm a </span>
-          <span class="hero-typed" id="typedText" aria-live="polite"></span>
-          <span class="cursor" aria-hidden="true">|</span>
-        </div>
-        <p class="hero-intro">
-          A BS Software Engineering graduate from Islamia College Peshawar, building my path toward
-          becoming a Full Stack MERN Developer. I love turning ideas into clean, functional web experiences.
-        </p>
-        <div class="hero-buttons">
-          <a href="resume.pdf" class="btn btn-primary" download aria-label="Download Resume">
-            <i class="fas fa-download" aria-hidden="true"></i> Download Resume
-          </a>
-          <a href="#contact" class="btn btn-outline" aria-label="Go to Contact section">
-            <i class="fas fa-envelope" aria-hidden="true"></i> Contact Me
-          </a>
-        </div>
-        <div class="hero-socials">
-          <a href="https://github.com/maaz-ahmad06/" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile"><i class="fab fa-github"></i></a>
-          <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile"><i class="fab fa-linkedin-in"></i></a>
-          <a href="mailto:maaz@email.com" aria-label="Send Email"><i class="fas fa-envelope"></i></a>
-        </div>
-      </div>
-      <div class="hero-image reveal reveal-right">
-        <div class="profile-frame">
-          <div class="profile-ring"></div>
-          <img src="profile-image.png" alt="Maaz Ahmad - Software Engineer" class="profile-img" loading="eager" />
-          <div class="profile-badge">
-            <i class="fas fa-code" aria-hidden="true"></i>
-            <span>MERN Dev</span>
-          </div>
-        </div>
+      <div class="mobile-drawer-footer">
+        <a href="https://github.com/maaz-ahmad06" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/maaztahmad" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="mailto:maaz@email.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
       </div>
     </div>
-    <a href="#about" class="scroll-down" aria-label="Scroll to About section">
-      <i class="fas fa-chevron-down" aria-hidden="true"></i>
-    </a>
-  </section>
+  </div>
 
+  <main>
 
-  <!-- ===== ABOUT SECTION ===== -->
-  <section class="about section" id="about" aria-label="About Me section">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Get to know me</span>
-        <h2 class="section-title">About <span class="highlight">Me</span></h2>
-        <div class="section-line"></div>
+    <!-- ===== 1. HERO SECTION ===== -->
+    <section class="hero" id="home" aria-label="Hero section">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="hero-grid-lines"></div>
+        <div class="hero-glow hero-glow-1"></div>
+        <div class="hero-glow hero-glow-2"></div>
       </div>
-      <div class="about-grid">
-        <div class="about-image reveal">
-          <div class="about-img-wrap">
-            <img src="profile-image.png" alt="Maaz Ahmad" class="about-img" loading="lazy" />
-            <div class="about-img-overlay">
-              <div class="exp-badge">
-                <span class="exp-num">2+</span>
-                <span class="exp-label">Years<br>Learning</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="about-content reveal reveal-right">
-          <h3 class="about-subtitle">BS Software Engineer & Aspiring MERN Stack Developer</h3>
-          <p class="about-text">
-            I'm <strong>Maaz Ahmad</strong>, a Software Engineering graduate from
-            <strong>Islamia College Peshawar</strong>, with a deep passion for web development.
-            Having completed my BS degree, I'm now fully focused on becoming a proficient
-            <strong>Full Stack MERN Developer</strong>.
-          </p>
-          <p class="about-text">
-            My learning journey spans the full web stack — from crafting pixel-perfect UIs with
-            <strong>HTML, CSS, and JavaScript</strong> to exploring the power of <strong>React</strong>
-            on the frontend and <strong>Node.js, Express.js, and MongoDB</strong> on the backend.
-            I'm also enrolled in the <strong>SMIT MERN Stack Development Course</strong> to sharpen
-            my skills with hands-on, real-world projects.
-          </p>
-          <p class="about-text">
-            I believe in building projects, not just learning theory. Every line of code I write
-            brings me closer to my goal of creating impactful, real-world web applications.
-          </p>
-          <div class="about-stats">
-            <div class="stat-item">
-              <span class="stat-number">4+</span>
-              <span class="stat-label">Projects</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number">6+</span>
-              <span class="stat-label">Technologies</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number">2</span>
-              <span class="stat-label">Certificates</span>
-            </div>
-          </div>
-          <a href="#contact" class="btn btn-primary">Let's Connect <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-        </div>
-      </div>
-    </div>
-  </section>
 
-
-  <!-- ===== SKILLS SECTION ===== -->
-  <section class="skills section" id="skills" aria-label="Skills section">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">What I work with</span>
-        <h2 class="section-title">My <span class="highlight">Skills</span></h2>
-        <div class="section-line"></div>
-      </div>
-      <div class="skills-grid">
-
-        <!-- Frontend -->
-        <div class="skill-category reveal">
-          <div class="skill-category-header">
-            <i class="fas fa-paint-brush" aria-hidden="true"></i>
-            <h3>Frontend</h3>
+      <div class="container hero-container">
+        <div class="hero-content">
+          <div class="hero-meta reveal-hero">
+            <span class="mono-badge">
+              <i class="fas fa-terminal" aria-hidden="true"></i>
+              BS SOFTWARE ENGINEER &bull; WEB DEVELOPER
+            </span>
           </div>
-          <div class="skill-cards">
-            <div class="skill-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" loading="lazy" />
-              <span>HTML5</span>
-              <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
-            </div>
-            <div class="skill-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" loading="lazy" />
-              <span>CSS3</span>
-              <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
-            </div>
-            <div class="skill-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" loading="lazy" />
-              <span>JavaScript</span>
-              <div class="skill-bar"><div class="skill-fill" data-width="65"></div></div>
-            </div>
-          </div>
-        </div>
 
-        <!-- Learning / MERN -->
-        <div class="skill-category reveal">
-          <div class="skill-category-header learning">
-            <i class="fas fa-graduation-cap" aria-hidden="true"></i>
-            <h3>Currently Learning</h3>
-          </div>
-          <div class="skill-cards">
-            <div class="skill-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" loading="lazy" />
-              <span>React</span>
-              <div class="skill-bar"><div class="skill-fill learning-fill" data-width="40"></div></div>
-            </div>
-            <div class="skill-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" loading="lazy" />
-              <span>Node.js</span>
-              <div class="skill-bar"><div class="skill-fill learning-fill" data-width="35"></div></div>
-            </div>
-            <div class="skill-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" alt="Express.js" loading="lazy" />
-              <span>Express.js</span>
-              <div class="skill-bar"><div class="skill-fill learning-fill" data-width="30"></div></div>
-            </div>
-            <div class="skill-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB" loading="lazy" />
-              <span>MongoDB</span>
-              <div class="skill-bar"><div class="skill-fill learning-fill" data-width="30"></div></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tools -->
-        <div class="skill-category reveal">
-          <div class="skill-category-header tools">
-            <i class="fas fa-tools" aria-hidden="true"></i>
-            <h3>Tools</h3>
-          </div>
-          <div class="skill-cards">
-            <div class="skill-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" loading="lazy" />
-              <span>Git</span>
-              <div class="skill-bar"><div class="skill-fill tools-fill" data-width="70"></div></div>
-            </div>
-            <div class="skill-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" loading="lazy" />
-              <span>GitHub</span>
-              <div class="skill-bar"><div class="skill-fill tools-fill" data-width="70"></div></div>
-            </div>
-            <div class="skill-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code" loading="lazy" />
-              <span>VS Code</span>
-              <div class="skill-bar"><div class="skill-fill tools-fill" data-width="90"></div></div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ===== PROJECTS SECTION ===== -->
-  <section class="projects section" id="projects" aria-label="Projects section">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">What I've built</span>
-        <h2 class="section-title">My <span class="highlight">Projects</span></h2>
-        <div class="section-line"></div>
-        <p style="margin-top:16px; font-size:0.9rem; color:var(--text-muted);">
-          Real projects from my <a href="https://github.com/maaz-ahmad06" target="_blank" rel="noopener noreferrer" style="color:var(--blue-light); font-weight:600;">GitHub profile</a>
-        </p>
-      </div>
-      <div class="projects-grid">
-
-        <!-- Project 1 — HopeForward NGO (Featured) -->
-        <article class="project-card reveal featured-project">
-          <div class="project-img-wrap">
-            <div class="project-img-placeholder p1">
-              <i class="fas fa-hand-holding-heart" aria-hidden="true"></i>
-              <span>NGO Website</span>
-            </div>
-            <div class="project-featured-badge">⭐ Featured</div>
-            <div class="project-overlay">
-              <a href="#" class="overlay-btn" aria-label="View HopeForward NGO live demo" target="_blank" rel="noopener noreferrer">
-                <i class="fas fa-external-link-alt"></i>
-              </a>
-              <a href="https://github.com/maaz-ahmad06/HopeForward-NGO" class="overlay-btn" aria-label="View HopeForward NGO GitHub repository" target="_blank" rel="noopener noreferrer">
-                <i class="fab fa-github"></i>
-              </a>
-            </div>
-          </div>
-          <div class="project-info">
-            <h3 class="project-title">HopeForward NGO Website</h3>
-            <p class="project-desc">A beautifully crafted, fully responsive NGO landing page with a cinematic hero section, scroll-spy navigation, animated fundraising progress bars, masonry gallery, and testimonials — built with zero frameworks.</p>
-            <div class="project-tags">
-              <span class="tag">HTML5</span>
-              <span class="tag">CSS3</span>
-              <span class="tag">JavaScript</span>
-              <span class="tag">IntersectionObserver</span>
-              <span class="tag">CSS Grid</span>
-            </div>
-            <div class="project-links">
-              <a href="#" class="btn btn-sm btn-primary" target="_blank" rel="noopener noreferrer" aria-label="Live Demo">
-                <i class="fas fa-external-link-alt" aria-hidden="true"></i> Live Demo
-              </a>
-              <a href="https://github.com/maaz-ahmad06/HopeForward-NGO" class="btn btn-sm btn-outline" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository">
-                <i class="fab fa-github" aria-hidden="true"></i> GitHub
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 2 — HTML-CSS-JS -->
-        <article class="project-card reveal">
-          <div class="project-img-wrap">
-            <div class="project-img-placeholder p2">
-              <i class="fas fa-code" aria-hidden="true"></i>
-              <span>HTML · CSS · JS</span>
-            </div>
-            <div class="project-overlay">
-              <a href="#" class="overlay-btn" aria-label="View HTML CSS JS Projects live demo" target="_blank" rel="noopener noreferrer">
-                <i class="fas fa-external-link-alt"></i>
-              </a>
-              <a href="https://github.com/maaz-ahmad06/HTML-CSS-JS" class="overlay-btn" aria-label="View HTML CSS JS GitHub repository" target="_blank" rel="noopener noreferrer">
-                <i class="fab fa-github"></i>
-              </a>
-            </div>
-          </div>
-          <div class="project-info">
-            <h3 class="project-title">HTML · CSS · JS Projects</h3>
-            <p class="project-desc">A collection of hands-on front-end projects combining HTML structure, CSS styling, and JavaScript interactivity — covering DOM manipulation, events, animations, and responsive layouts.</p>
-            <div class="project-tags">
-              <span class="tag">HTML5</span>
-              <span class="tag">CSS3</span>
-              <span class="tag">JavaScript</span>
-              <span class="tag">DOM</span>
-            </div>
-            <div class="project-links">
-              <a href="#" class="btn btn-sm btn-primary" target="_blank" rel="noopener noreferrer" aria-label="Live Demo">
-                <i class="fas fa-external-link-alt" aria-hidden="true"></i> Live Demo
-              </a>
-              <a href="https://github.com/maaz-ahmad06/HTML-CSS-JS" class="btn btn-sm btn-outline" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository">
-                <i class="fab fa-github" aria-hidden="true"></i> GitHub
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 3 — Tailwind CSS -->
-        <article class="project-card reveal">
-          <div class="project-img-wrap">
-            <div class="project-img-placeholder p3">
-              <i class="fas fa-wind" aria-hidden="true"></i>
-              <span>Tailwind CSS</span>
-            </div>
-            <div class="project-overlay">
-              <a href="#" class="overlay-btn" aria-label="View Tailwind CSS Projects live demo" target="_blank" rel="noopener noreferrer">
-                <i class="fas fa-external-link-alt"></i>
-              </a>
-              <a href="https://github.com/maaz-ahmad06/Tailwind-CSS" class="overlay-btn" aria-label="View Tailwind CSS GitHub repository" target="_blank" rel="noopener noreferrer">
-                <i class="fab fa-github"></i>
-              </a>
-            </div>
-          </div>
-          <div class="project-info">
-            <h3 class="project-title">Tailwind CSS Projects</h3>
-            <p class="project-desc">UI components and responsive page layouts built using Tailwind CSS utility classes — practicing modern design patterns, rapid prototyping, and utility-first CSS methodology.</p>
-            <div class="project-tags">
-              <span class="tag">Tailwind CSS</span>
-              <span class="tag">HTML5</span>
-              <span class="tag">Responsive</span>
-              <span class="tag">UI Design</span>
-            </div>
-            <div class="project-links">
-              <a href="#" class="btn btn-sm btn-primary" target="_blank" rel="noopener noreferrer" aria-label="Live Demo">
-                <i class="fas fa-external-link-alt" aria-hidden="true"></i> Live Demo
-              </a>
-              <a href="https://github.com/maaz-ahmad06/Tailwind-CSS" class="btn btn-sm btn-outline" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository">
-                <i class="fab fa-github" aria-hidden="true"></i> GitHub
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 4 — Backend Development -->
-        <article class="project-card reveal">
-          <div class="project-img-wrap">
-            <div class="project-img-placeholder p4">
-              <i class="fas fa-server" aria-hidden="true"></i>
-              <span>Backend Dev</span>
-            </div>
-            <div class="project-overlay">
-              <a href="#" class="overlay-btn" aria-label="View Backend Development Projects live demo" target="_blank" rel="noopener noreferrer">
-                <i class="fas fa-external-link-alt"></i>
-              </a>
-              <a href="https://github.com/maaz-ahmad06/Backend-Development" class="overlay-btn" aria-label="View Backend Development GitHub repository" target="_blank" rel="noopener noreferrer">
-                <i class="fab fa-github"></i>
-              </a>
-            </div>
-          </div>
-          <div class="project-info">
-            <h3 class="project-title">Backend Development</h3>
-            <p class="project-desc">Exploring server-side development with Node.js and EJS templating. Projects include dynamic page rendering, routing, and foundational backend concepts as part of my MERN stack journey.</p>
-            <div class="project-tags">
-              <span class="tag">Node.js</span>
-              <span class="tag">EJS</span>
-              <span class="tag">Express.js</span>
-              <span class="tag">Backend</span>
-            </div>
-            <div class="project-links">
-              <a href="#" class="btn btn-sm btn-primary" target="_blank" rel="noopener noreferrer" aria-label="Live Demo">
-                <i class="fas fa-external-link-alt" aria-hidden="true"></i> Live Demo
-              </a>
-              <a href="https://github.com/maaz-ahmad06/Backend-Development" class="btn btn-sm btn-outline" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository">
-                <i class="fab fa-github" aria-hidden="true"></i> GitHub
-              </a>
-            </div>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ===== EDUCATION SECTION ===== -->
-  <section class="education section" id="education" aria-label="Education section">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">My academic journey</span>
-        <h2 class="section-title">My <span class="highlight">Education</span></h2>
-        <div class="section-line"></div>
-      </div>
-      <div class="timeline">
-
-        <div class="timeline-item reveal">
-          <div class="timeline-dot">
-            <i class="fas fa-university" aria-hidden="true"></i>
-          </div>
-          <div class="timeline-card">
-            <div class="timeline-badge done">Completed</div>
-            <h3 class="timeline-title">BS Software Engineering</h3>
-            <span class="timeline-institution">Islamia College Peshawar</span>
-            <span class="timeline-date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 2020 — 2024</span>
-            <p class="timeline-desc">
-              Completed a four-year BS degree in Software Engineering covering core CS fundamentals
-              including Data Structures, Algorithms, OOP, Database Systems, Software Engineering
-              principles, and Web Technologies. Graduated from one of KP's most prestigious institutions.
+          <div class="hero-greeting-wrap">
+            <p class="hero-greeting reveal-line">
+              <span class="greeting-text">HELLO, I'M MAAZ</span>
+              <span class="greeting-typed" id="typedAccent" aria-hidden="true"></span>
             </p>
-            <div class="timeline-tags">
-              <span class="tag">Software Engineering</span>
-              <span class="tag">Islamia College Peshawar</span>
-              <span class="tag">Completed</span>
-            </div>
           </div>
-        </div>
 
-        <div class="timeline-item reveal">
-          <div class="timeline-dot">
-            <i class="fas fa-code" aria-hidden="true"></i>
-          </div>
-          <div class="timeline-card">
-            <div class="timeline-badge course">Course</div>
-            <h3 class="timeline-title">MERN Stack Development</h3>
-            <span class="timeline-institution">SMIT — Saylani Mass IT Training</span>
-            <span class="timeline-date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 2024 — Present</span>
-            <p class="timeline-desc">
-              Intensive full-stack web development training covering MongoDB, Express.js, React.js, and Node.js.
-              Learning real-world project development, REST APIs, authentication, and deployment strategies.
-            </p>
-            <div class="timeline-tags">
-              <span class="tag">React</span>
-              <span class="tag">Node.js</span>
-              <span class="tag">MongoDB</span>
-              <span class="tag">Express.js</span>
-            </div>
-          </div>
-        </div>
+          <h1 class="hero-title" aria-label="Software Developer">
+            <span class="title-line">
+              <span class="title-word reveal-line">SOFTWARE</span>
+            </span>
+            <span class="title-line">
+              <span class="title-word title-word-neon reveal-line">DEVELOPER</span>
+            </span>
+          </h1>
 
-        <div class="timeline-item reveal">
-          <div class="timeline-dot">
-            <i class="fas fa-graduation-cap" aria-hidden="true"></i>
-          </div>
-          <div class="timeline-card">
-            <div class="timeline-badge done">Completed</div>
-            <h3 class="timeline-title">FSc — Pre-Engineering</h3>
-            <span class="timeline-institution">Wisdom College Hangu</span>
-            <span class="timeline-date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 2018 — 2020</span>
-            <p class="timeline-desc">
-              Completed FSc Pre-Engineering from Wisdom College Hangu with subjects Mathematics, Physics,
-              and Chemistry — building a strong analytical and logical thinking foundation that drives
-              my problem-solving and programming skills today.
-            </p>
-            <div class="timeline-tags">
-              <span class="tag">Mathematics</span>
-              <span class="tag">Physics</span>
-              <span class="tag">Chemistry</span>
-              <span class="tag">Completed</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ===== CERTIFICATES SECTION ===== -->
-  <section class="certificates section" id="certificates" aria-label="Certificates section">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">My achievements</span>
-        <h2 class="section-title">My <span class="highlight">Certificates</span></h2>
-        <div class="section-line"></div>
-      </div>
-      <div class="certificates-grid">
-
-        <div class="cert-card reveal">
-          <div class="cert-icon">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Cisco_logo_blue_2016.svg/1200px-Cisco_logo_blue_2016.svg.png"
-              alt="Cisco Logo" class="cert-logo" loading="lazy" />
-          </div>
-          <div class="cert-info">
-            <span class="cert-issuer">Cisco Networking Academy</span>
-            <h3 class="cert-title">JavaScript Essentials</h3>
-            <p class="cert-desc">Completed Cisco's JavaScript Essentials course covering core JS concepts, functions, objects, DOM manipulation, and event handling.</p>
-            <div class="cert-meta">
-              <span class="cert-date"><i class="fas fa-calendar-check" aria-hidden="true"></i> 2024</span>
-              <span class="cert-badge verified"><i class="fas fa-shield-alt" aria-hidden="true"></i> Verified</span>
-            </div>
-          </div>
-          <a href="#" class="cert-link" aria-label="View Cisco JavaScript Certificate" target="_blank" rel="noopener noreferrer">
-            <i class="fas fa-external-link-alt" aria-hidden="true"></i> View Certificate
-          </a>
-        </div>
-
-        <div class="cert-card reveal">
-          <div class="cert-icon smit">
-            <i class="fas fa-laptop-code" aria-hidden="true"></i>
-          </div>
-          <div class="cert-info">
-            <span class="cert-issuer">SMIT — Saylani Mass IT Training</span>
-            <h3 class="cert-title">Web Development Certificate</h3>
-            <p class="cert-desc">Awarded for completing the Web Development fundamentals module covering HTML, CSS, JavaScript, and responsive design principles at SMIT.</p>
-            <div class="cert-meta">
-              <span class="cert-date"><i class="fas fa-calendar-check" aria-hidden="true"></i> 2024</span>
-              <span class="cert-badge verified"><i class="fas fa-shield-alt" aria-hidden="true"></i> Verified</span>
-            </div>
-          </div>
-          <a href="#" class="cert-link" aria-label="View SMIT Web Development Certificate" target="_blank" rel="noopener noreferrer">
-            <i class="fas fa-external-link-alt" aria-hidden="true"></i> View Certificate
-          </a>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ===== CONTACT SECTION ===== -->
-  <section class="contact section" id="contact" aria-label="Contact section">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Get in touch</span>
-        <h2 class="section-title">Contact <span class="highlight">Me</span></h2>
-        <div class="section-line"></div>
-      </div>
-      <div class="contact-grid">
-
-        <!-- Contact Info -->
-        <div class="contact-info reveal">
-          <h3 class="contact-subtitle">Let's work together</h3>
-          <p class="contact-text">
-            I'm open to internship opportunities, collaborations, and learning experiences.
-            Feel free to reach out — I'd love to connect!
+          <p class="hero-intro reveal-hero">
+            I build modern, creative and user-friendly web experiences.
           </p>
-          <div class="contact-items">
-            <a href="mailto:maaz@email.com" class="contact-item" aria-label="Email Maaz Ahmad">
-              <div class="contact-item-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
-              <div>
-                <span class="contact-item-label">Email</span>
-                <span class="contact-item-value">maaz@email.com</span>
-              </div>
-            </a>
-            <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" class="contact-item" aria-label="LinkedIn Profile">
-              <div class="contact-item-icon linkedin"><i class="fab fa-linkedin-in" aria-hidden="true"></i></div>
-              <div>
-                <span class="contact-item-label">LinkedIn</span>
-                <span class="contact-item-value">linkedin.com/in/maaztahmad</span>
-              </div>
-            </a>
-            <a href="https://github.com/maaz-ahmad06" target="_blank" rel="noopener noreferrer" class="contact-item" aria-label="GitHub Profile">
-              <div class="contact-item-icon github"><i class="fab fa-github" aria-hidden="true"></i></div>
-              <div>
-                <span class="contact-item-label">GitHub</span>
-                <span class="contact-item-value">github.com/maaz-ahmad06</span>
-              </div>
-            </a>
-            <div class="contact-item">
-              <div class="contact-item-icon location"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></div>
-              <div>
-                <span class="contact-item-label">Location</span>
-                <span class="contact-item-value">Pakistan 🇵🇰</span>
-              </div>
-            </div>
-          </div>
-        </div>
 
-        <!-- Contact Form -->
-        <div class="contact-form-wrap reveal reveal-right">
-          <form class="contact-form" id="contactForm" novalidate aria-label="Contact form">
-            <div class="form-group">
-              <label for="name" class="form-label">Full Name</label>
-              <div class="input-wrap">
-                <i class="fas fa-user input-icon" aria-hidden="true"></i>
-                <input type="text" id="name" name="name" class="form-input"
-                  placeholder="Your full name" autocomplete="name" required aria-required="true" />
-              </div>
-              <span class="form-error" id="nameError" role="alert" aria-live="polite"></span>
-            </div>
-            <div class="form-group">
-              <label for="email" class="form-label">Email Address</label>
-              <div class="input-wrap">
-                <i class="fas fa-envelope input-icon" aria-hidden="true"></i>
-                <input type="email" id="email" name="email" class="form-input"
-                  placeholder="your@email.com" autocomplete="email" required aria-required="true" />
-              </div>
-              <span class="form-error" id="emailError" role="alert" aria-live="polite"></span>
-            </div>
-            <div class="form-group">
-              <label for="subject" class="form-label">Subject</label>
-              <div class="input-wrap">
-                <i class="fas fa-tag input-icon" aria-hidden="true"></i>
-                <input type="text" id="subject" name="subject" class="form-input"
-                  placeholder="What's this about?" required aria-required="true" />
-              </div>
-              <span class="form-error" id="subjectError" role="alert" aria-live="polite"></span>
-            </div>
-            <div class="form-group">
-              <label for="message" class="form-label">Message</label>
-              <textarea id="message" name="message" class="form-input form-textarea"
-                placeholder="Your message here..." rows="5" required aria-required="true"></textarea>
-              <span class="form-error" id="messageError" role="alert" aria-live="polite"></span>
-            </div>
-            <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
-              <span class="btn-text">Send Message</span>
+          <div class="hero-actions reveal-hero">
+            <a href="#projects" class="btn btn-neon magnetic" data-cursor="EXPLORE">
+              <span>Explore My Work</span>
+              <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a href="#contact" class="btn btn-outline-neon magnetic" data-cursor="CONNECT">
+              <span>Contact Me</span>
               <i class="fas fa-paper-plane" aria-hidden="true"></i>
-            </button>
-            <div class="form-success" id="formSuccess" role="status" aria-live="polite">
-              <i class="fas fa-check-circle" aria-hidden="true"></i>
-              <span>Message sent successfully! I'll get back to you soon.</span>
+            </a>
+          </div>
+
+          <div class="hero-bottom-bar reveal-hero">
+            <div class="hero-socials">
+              <a href="https://github.com/maaz-ahmad06" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" data-cursor="GITHUB">
+                <i class="fab fa-github" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/maaztahmad" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" data-cursor="LINKEDIN">
+                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+              </a>
+              <a href="mailto:maaz@email.com" aria-label="Send Email" data-cursor="EMAIL">
+                <i class="fas fa-envelope" aria-hidden="true"></i>
+              </a>
             </div>
-          </form>
+            <div class="hero-scroll-hint">
+              <a href="#about" aria-label="Scroll to About section" data-cursor="SCROLL">
+                <span class="scroll-line-anim" aria-hidden="true"></span>
+                <span>SCROLL DOWN</span>
+              </a>
+            </div>
+          </div>
         </div>
 
-      </div>
-    </div>
-  </section>
+        <!-- Professional Profile Photo Area -->
+        <div class="hero-visual reveal-hero">
+          <div class="hero-photo-card" data-tilt>
+            <div class="photo-corner corner-tl" aria-hidden="true"></div>
+            <div class="photo-corner corner-tr" aria-hidden="true"></div>
+            <div class="photo-corner corner-bl" aria-hidden="true"></div>
+            <div class="photo-corner corner-br" aria-hidden="true"></div>
 
+            <div class="photo-frame">
+              <div class="photo-ring" aria-hidden="true"></div>
+              <img src="assets/profile-image.png" alt="Maaz Ahmad - Software Developer" class="hero-profile-img" loading="eager" />
+              <div class="photo-vignette" aria-hidden="true"></div>
+            </div>
+
+            <div class="photo-hud">
+              <div class="hud-left">
+                <span class="hud-label">CREATIVE ENGINEER</span>
+                <span class="hud-name">MAAZ AHMAD</span>
+              </div>
+              <div class="hud-badge">
+                <span class="hud-dot" aria-hidden="true"></span>
+                <span>READY</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kinetic Marquee Strip -->
+      <div class="marquee-strip" aria-hidden="true">
+        <div class="marquee-track">
+          <span>HTML5</span><span class="marquee-sep">&#10022;</span>
+          <span>CSS3</span><span class="marquee-sep">&#10022;</span>
+          <span>JAVASCRIPT</span><span class="marquee-sep">&#10022;</span>
+          <span>RESPONSIVE DESIGN</span><span class="marquee-sep">&#10022;</span>
+          <span>BOOTSTRAP</span><span class="marquee-sep">&#10022;</span>
+          <span>MODERN WEB TOOLS</span><span class="marquee-sep">&#10022;</span>
+          <span>UI MOTION</span><span class="marquee-sep">&#10022;</span>
+          <span>CLEAN ARCHITECTURE</span><span class="marquee-sep">&#10022;</span>
+          <!-- Duplicate for seamless loop -->
+          <span>HTML5</span><span class="marquee-sep">&#10022;</span>
+          <span>CSS3</span><span class="marquee-sep">&#10022;</span>
+          <span>JAVASCRIPT</span><span class="marquee-sep">&#10022;</span>
+          <span>RESPONSIVE DESIGN</span><span class="marquee-sep">&#10022;</span>
+          <span>BOOTSTRAP</span><span class="marquee-sep">&#10022;</span>
+          <span>MODERN WEB TOOLS</span><span class="marquee-sep">&#10022;</span>
+          <span>UI MOTION</span><span class="marquee-sep">&#10022;</span>
+          <span>CLEAN ARCHITECTURE</span><span class="marquee-sep">&#10022;</span>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== 2. ABOUT ME SECTION ===== -->
+    <section class="about section" id="about" aria-label="About Me section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">[ 02 // ABOUT ME ]</span>
+          <h2 class="section-title">CRAFTING CODE WITH <span class="text-neon">PRECISION</span></h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-visual reveal">
+            <div class="about-frame" data-tilt>
+              <img src="assets/profile-image.png" alt="Maaz Ahmad portrait" class="about-img" loading="lazy" />
+              <div class="about-frame-overlay" aria-hidden="true"></div>
+              <div class="about-floating-tag">
+                <span class="tag-num" data-count="2">2</span><span class="tag-plus">+</span>
+                <span class="tag-desc">YEARS OF<br />BUILDING</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-content">
+            <h3 class="about-lead reveal-text">
+              I'm <span class="text-neon">Maaz Ahmad</span> — an aspiring Software Engineer &amp; Web Developer obsessed with clean interfaces, fluid motion, and problem-solving.
+            </h3>
+
+            <p class="about-paragraph reveal">
+              As a BS Software Engineering graduate from <strong>Islamia College Peshawar</strong>, I bridge analytical engineering principles with modern creative web design. Every layout I craft starts with clarity, accessibility, and responsive precision.
+            </p>
+
+            <p class="about-paragraph reveal">
+              I thrive on turning complex ideas into intuitive digital experiences — combining semantic <strong>HTML5</strong>, expressive <strong>CSS3</strong> animations, interactive <strong>JavaScript</strong>, and modern frameworks like <strong>Bootstrap</strong> while continuously expanding into full-stack MERN technologies.
+            </p>
+
+            <div class="about-metrics reveal">
+              <div class="metric-card">
+                <span class="metric-value"><span class="counter" data-target="4">4</span>+</span>
+                <span class="metric-label">Featured Projects</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-value"><span class="counter" data-target="6">6</span>+</span>
+                <span class="metric-label">Core Technologies</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-value"><span class="counter" data-target="100">100</span>%</span>
+                <span class="metric-label">Passion for Craft</span>
+              </div>
+            </div>
+
+            <div class="about-details reveal">
+              <div class="detail-item">
+                <span class="detail-label">DEGREE</span>
+                <span class="detail-val">BS Software Engineering</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">FOCUS</span>
+                <span class="detail-val">Frontend &amp; Full-Stack Web</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">LOCATION</span>
+                <span class="detail-val">Peshawar, Pakistan</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">STATUS</span>
+                <span class="detail-val text-neon">Open to Opportunities</span>
+              </div>
+            </div>
+
+            <div class="about-cta reveal">
+              <a href="#contact" class="btn btn-neon magnetic" data-cursor="TALK">
+                <span>Let's Work Together</span>
+                <i class="fas fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== 3. MY SKILLS SECTION ===== -->
+    <section class="skills section" id="skills" aria-label="Skills section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">[ 03 // CAPABILITIES ]</span>
+          <h2 class="section-title">CORE <span class="text-neon">SKILLS</span> &amp; STACK</h2>
+          <p class="section-subtitle">
+            Technologies and tools I use to architect fast, responsive, and visually memorable web experiences.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+
+          <!-- Card 1: HTML5 -->
+          <article class="skill-card spotlight-card reveal" data-cursor="HTML5">
+            <div class="skill-card-top">
+              <div class="skill-icon-box">
+                <i class="fab fa-html5" aria-hidden="true"></i>
+              </div>
+              <span class="skill-num">01</span>
+            </div>
+            <h3 class="skill-name">HTML5</h3>
+            <p class="skill-desc">
+              Semantic document structure, accessible ARIA landmarks, clean SEO markup, and modern media integration.
+            </p>
+            <div class="skill-meter">
+              <div class="skill-meter-meta">
+                <span>Proficiency</span>
+                <span class="text-neon">95%</span>
+              </div>
+              <div class="skill-bar-track">
+                <div class="skill-bar-fill" data-width="95"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: CSS3 -->
+          <article class="skill-card spotlight-card reveal" data-cursor="CSS3">
+            <div class="skill-card-top">
+              <div class="skill-icon-box">
+                <i class="fab fa-css3-alt" aria-hidden="true"></i>
+              </div>
+              <span class="skill-num">02</span>
+            </div>
+            <h3 class="skill-name">CSS3</h3>
+            <p class="skill-desc">
+              CSS Grid, Flexbox architectures, custom properties, keyframe motion, glassmorphism, and fluid typography.
+            </p>
+            <div class="skill-meter">
+              <div class="skill-meter-meta">
+                <span>Proficiency</span>
+                <span class="text-neon">90%</span>
+              </div>
+              <div class="skill-bar-track">
+                <div class="skill-bar-fill" data-width="90"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: JavaScript -->
+          <article class="skill-card spotlight-card reveal" data-cursor="JS ES6+">
+            <div class="skill-card-top">
+              <div class="skill-icon-box">
+                <i class="fab fa-js" aria-hidden="true"></i>
+              </div>
+              <span class="skill-num">03</span>
+            </div>
+            <h3 class="skill-name">JavaScript</h3>
+            <p class="skill-desc">
+              ES6+ syntax, DOM manipulation, interactive UI state, scroll observers, form validation, and event-driven logic.
+            </p>
+            <div class="skill-meter">
+              <div class="skill-meter-meta">
+                <span>Proficiency</span>
+                <span class="text-neon">80%</span>
+              </div>
+              <div class="skill-bar-track">
+                <div class="skill-bar-fill" data-width="80"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: Responsive Web Design -->
+          <article class="skill-card spotlight-card reveal" data-cursor="RWD">
+            <div class="skill-card-top">
+              <div class="skill-icon-box">
+                <i class="fas fa-mobile-screen-button" aria-hidden="true"></i>
+              </div>
+              <span class="skill-num">04</span>
+            </div>
+            <h3 class="skill-name">Responsive Web Design</h3>
+            <p class="skill-desc">
+              Mobile-first breakpoints, adaptive layouts, fluid spacing, and pixel-sharp consistency across every viewport.
+            </p>
+            <div class="skill-meter">
+              <div class="skill-meter-meta">
+                <span>Proficiency</span>
+                <span class="text-neon">92%</span>
+              </div>
+              <div class="skill-bar-track">
+                <div class="skill-bar-fill" data-width="92"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 5: Bootstrap -->
+          <article class="skill-card spotlight-card reveal" data-cursor="BOOTSTRAP">
+            <div class="skill-card-top">
+              <div class="skill-icon-box">
+                <i class="fab fa-bootstrap" aria-hidden="true"></i>
+              </div>
+              <span class="skill-num">05</span>
+            </div>
+            <h3 class="skill-name">Bootstrap</h3>
+            <p class="skill-desc">
+              Rapid responsive grids, customizable UI components, utility classes, and scalable multi-device prototyping.
+            </p>
+            <div class="skill-meter">
+              <div class="skill-meter-meta">
+                <span>Proficiency</span>
+                <span class="text-neon">85%</span>
+              </div>
+              <div class="skill-bar-track">
+                <div class="skill-bar-fill" data-width="85"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 6: Modern Web Dev Tools -->
+          <article class="skill-card spotlight-card reveal" data-cursor="TOOLING">
+            <div class="skill-card-top">
+              <div class="skill-icon-box">
+                <i class="fas fa-code-branch" aria-hidden="true"></i>
+              </div>
+              <span class="skill-num">06</span>
+            </div>
+            <h3 class="skill-name">Modern Web Dev Tools</h3>
+            <p class="skill-desc">
+              Git version control, GitHub collaboration, VS Code workflow, Chrome DevTools debugging, and Tailwind CSS.
+            </p>
+            <div class="skill-meter">
+              <div class="skill-meter-meta">
+                <span>Proficiency</span>
+                <span class="text-neon">85%</span>
+              </div>
+              <div class="skill-bar-track">
+                <div class="skill-bar-fill" data-width="85"></div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Expanding Tech Strip -->
+        <div class="expanding-stack reveal">
+          <span class="expanding-label">// CURRENTLY EXPLORING:</span>
+          <div class="expanding-pills">
+            <span class="tech-pill"><i class="fab fa-react" aria-hidden="true"></i> React.js</span>
+            <span class="tech-pill"><i class="fab fa-node-js" aria-hidden="true"></i> Node.js</span>
+            <span class="tech-pill"><i class="fas fa-server" aria-hidden="true"></i> Express.js</span>
+            <span class="tech-pill"><i class="fas fa-database" aria-hidden="true"></i> MongoDB</span>
+            <span class="tech-pill"><i class="fas fa-wind" aria-hidden="true"></i> Tailwind CSS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== 4. MY PROJECTS SECTION ===== -->
+    <section class="projects section" id="projects" aria-label="Projects section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">[ 04 // SELECTED WORKS ]</span>
+          <h2 class="section-title">FEATURED <span class="text-neon">PROJECTS</span></h2>
+          <p class="section-subtitle">
+            Real-world builds from my <a href="https://github.com/maaz-ahmad06" target="_blank" rel="noopener noreferrer" class="inline-neon-link">GitHub profile</a>, engineered with clean code and modern UI craft.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+
+          <!-- Project 1 -->
+          <article class="project-card spotlight-card reveal" data-project="hopeforward">
+            <div class="project-media" data-cursor="PREVIEW">
+              <img src="assets/project-hopeforward.jpg" alt="HopeForward NGO Website interface preview" class="project-img" loading="lazy" />
+              <div class="project-media-overlay">
+                <span class="project-badge featured">FEATURED BUILD</span>
+                <span class="project-year">2025</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-header-row">
+                <h3 class="project-title">HopeForward NGO Website</h3>
+                <span class="project-code-index">PRJ-01</span>
+              </div>
+              <p class="project-desc">
+                A cinematic, fully responsive NGO platform featuring scroll-spy navigation, animated fundraising progress meters, masonry gallery layouts, and smooth vanilla JavaScript interactions.
+              </p>
+              <div class="project-tags">
+                <span class="tag">HTML5</span>
+                <span class="tag">CSS3 Grid</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">IntersectionObserver</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-sm btn-neon project-preview-btn" data-project="hopeforward" data-cursor="DEMO">
+                  <i class="fas fa-play" aria-hidden="true"></i>
+                  <span>Live Demo</span>
+                </button>
+                <a href="https://github.com/maaz-ahmad06/HopeForward-NGO" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-neon" data-cursor="CODE">
+                  <i class="fab fa-github" aria-hidden="true"></i>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card spotlight-card reveal" data-project="frontend-lab">
+            <div class="project-media" data-cursor="PREVIEW">
+              <img src="assets/project-frontend-lab.jpg" alt="HTML CSS JS Interactive Lab preview" class="project-img" loading="lazy" />
+              <div class="project-media-overlay">
+                <span class="project-badge">INTERACTIVE LAB</span>
+                <span class="project-year">2025</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-header-row">
+                <h3 class="project-title">HTML &bull; CSS &bull; JS Showcase</h3>
+                <span class="project-code-index">PRJ-02</span>
+              </div>
+              <p class="project-desc">
+                A curated suite of interactive front-end applications exploring DOM manipulation, custom micro-animations, event systems, and responsive UI components without external bloat.
+              </p>
+              <div class="project-tags">
+                <span class="tag">HTML5</span>
+                <span class="tag">CSS3 Motion</span>
+                <span class="tag">ES6+ JavaScript</span>
+                <span class="tag">DOM API</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-sm btn-neon project-preview-btn" data-project="frontend-lab" data-cursor="DEMO">
+                  <i class="fas fa-play" aria-hidden="true"></i>
+                  <span>Live Demo</span>
+                </button>
+                <a href="https://github.com/maaz-ahmad06/HTML-CSS-JS" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-neon" data-cursor="CODE">
+                  <i class="fab fa-github" aria-hidden="true"></i>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card spotlight-card reveal" data-project="responsive-ui">
+            <div class="project-media" data-cursor="PREVIEW">
+              <img src="assets/project-responsive-ui.jpg" alt="Responsive Design and Modern UI Layouts preview" class="project-img" loading="lazy" />
+              <div class="project-media-overlay">
+                <span class="project-badge">UI ARCHITECTURE</span>
+                <span class="project-year">2025</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-header-row">
+                <h3 class="project-title">Responsive UI &amp; CSS Systems</h3>
+                <span class="project-code-index">PRJ-03</span>
+              </div>
+              <p class="project-desc">
+                Modern responsive web interfaces and component systems crafted with Bootstrap, Tailwind CSS, and adaptive grids — focused on rapid prototyping and multi-screen clarity.
+              </p>
+              <div class="project-tags">
+                <span class="tag">Responsive Design</span>
+                <span class="tag">Bootstrap</span>
+                <span class="tag">Tailwind CSS</span>
+                <span class="tag">UI Systems</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-sm btn-neon project-preview-btn" data-project="responsive-ui" data-cursor="DEMO">
+                  <i class="fas fa-play" aria-hidden="true"></i>
+                  <span>Live Demo</span>
+                </button>
+                <a href="https://github.com/maaz-ahmad06/Tailwind-CSS" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-neon" data-cursor="CODE">
+                  <i class="fab fa-github" aria-hidden="true"></i>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project-card spotlight-card reveal" data-project="backend-dev">
+            <div class="project-media" data-cursor="PREVIEW">
+              <img src="assets/project-backend-dev.jpg" alt="Backend Development Node.js and Express preview" class="project-img" loading="lazy" />
+              <div class="project-media-overlay">
+                <span class="project-badge">SERVER &amp; API</span>
+                <span class="project-year">2025</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-header-row">
+                <h3 class="project-title">Backend &amp; Node.js Foundations</h3>
+                <span class="project-code-index">PRJ-04</span>
+              </div>
+              <p class="project-desc">
+                Server-side architecture built with Node.js, Express.js, and EJS templating — implementing dynamic routing, modular views, and foundational REST patterns.
+              </p>
+              <div class="project-tags">
+                <span class="tag">Node.js</span>
+                <span class="tag">Express.js</span>
+                <span class="tag">EJS</span>
+                <span class="tag">REST Routing</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-sm btn-neon project-preview-btn" data-project="backend-dev" data-cursor="DEMO">
+                  <i class="fas fa-play" aria-hidden="true"></i>
+                  <span>Live Demo</span>
+                </button>
+                <a href="https://github.com/maaz-ahmad06/Backend-Development" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-neon" data-cursor="CODE">
+                  <i class="fab fa-github" aria-hidden="true"></i>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== 5. MY LEARNING JOURNEY SECTION ===== -->
+    <section class="journey section" id="journey" aria-label="Learning Journey section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">[ 05 // EVOLUTION ]</span>
+          <h2 class="section-title">MY LEARNING <span class="text-neon">JOURNEY</span></h2>
+          <p class="section-subtitle">
+            From core Software Engineering fundamentals to mastering CSS layouts, JavaScript interactivity, and modern web development workflows.
+          </p>
+        </div>
+
+        <div class="journey-timeline" id="journeyTimeline">
+          <div class="journey-spine" aria-hidden="true">
+            <div class="journey-spine-fill" id="journeySpineFill"></div>
+          </div>
+
+          <!-- Step 1 -->
+          <div class="journey-item reveal">
+            <div class="journey-marker" aria-hidden="true">
+              <span>01</span>
+            </div>
+            <div class="journey-card spotlight-card">
+              <div class="journey-card-head">
+                <span class="journey-phase">PHASE 01 &bull; FOUNDATION</span>
+                <span class="journey-period">2020 &mdash; 2024</span>
+              </div>
+              <h3 class="journey-title">BS Software Engineering &mdash; Islamia College Peshawar</h3>
+              <p class="journey-desc">
+                Built a rock-solid computer science foundation covering Data Structures, Algorithms, Object-Oriented Programming, Databases, and Web Engineering principles.
+              </p>
+              <div class="journey-concepts">
+                <span class="concept-chip">Problem Solving</span>
+                <span class="concept-chip">OOP</span>
+                <span class="concept-chip">Data Structures</span>
+                <span class="concept-chip">Software Design</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="journey-item reveal">
+            <div class="journey-marker" aria-hidden="true">
+              <span>02</span>
+            </div>
+            <div class="journey-card spotlight-card">
+              <div class="journey-card-head">
+                <span class="journey-phase">PHASE 02 &bull; CSS &amp; RESPONSIVE CRAFT</span>
+                <span class="journey-period">STYLE &amp; LAYOUT</span>
+              </div>
+              <h3 class="journey-title">Mastering HTML5, CSS3, Bootstrap &amp; Responsive Design</h3>
+              <p class="journey-desc">
+                Transitioned from static pages to fluid, agency-grade interfaces — mastering CSS Grid, Flexbox, custom properties, keyframe transitions, media queries, and Bootstrap component architecture.
+              </p>
+              <div class="journey-concepts">
+                <span class="concept-chip">Semantic HTML5</span>
+                <span class="concept-chip">CSS Grid &amp; Flexbox</span>
+                <span class="concept-chip">Keyframe Animations</span>
+                <span class="concept-chip">Bootstrap</span>
+                <span class="concept-chip">Mobile-First RWD</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="journey-item reveal">
+            <div class="journey-marker" aria-hidden="true">
+              <span>03</span>
+            </div>
+            <div class="journey-card spotlight-card">
+              <div class="journey-card-head">
+                <span class="journey-phase">PHASE 03 &bull; JAVASCRIPT &amp; INTERACTIVITY</span>
+                <span class="journey-period">LOGIC &amp; MOTION</span>
+              </div>
+              <h3 class="journey-title">JavaScript Deep Dive &amp; Cisco JS Essentials</h3>
+              <p class="journey-desc">
+                Brought static designs to life with JavaScript — learning ES6+ features, DOM manipulation, event delegation, IntersectionObserver scroll triggers, client-side validation, and earning Cisco's JavaScript Essentials certification.
+              </p>
+              <div class="journey-concepts">
+                <span class="concept-chip">ES6+ JavaScript</span>
+                <span class="concept-chip">DOM &amp; Events</span>
+                <span class="concept-chip">IntersectionObserver</span>
+                <span class="concept-chip">Form Validation</span>
+                <span class="concept-chip">Cisco JS Certified</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="journey-item reveal">
+            <div class="journey-marker active" aria-hidden="true">
+              <span>04</span>
+            </div>
+            <div class="journey-card spotlight-card">
+              <div class="journey-card-head">
+                <span class="journey-phase">PHASE 04 &bull; MODERN WORKFLOWS &amp; MERN</span>
+                <span class="journey-period">2024 &mdash; PRESENT</span>
+              </div>
+              <h3 class="journey-title">Modern Dev Tooling &amp; SMIT Full-Stack Journey</h3>
+              <p class="journey-desc">
+                Sharpening real-world engineering workflows with Git, GitHub, VS Code, and Chrome DevTools while building toward full-stack applications with React, Node.js, Express, and MongoDB at SMIT.
+              </p>
+              <div class="journey-concepts">
+                <span class="concept-chip">Git &amp; GitHub</span>
+                <span class="concept-chip">Performance Optimization</span>
+                <span class="concept-chip">React &amp; Node.js</span>
+                <span class="concept-chip">SMIT Web Certified</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== 6. CONTACT SECTION ===== -->
+    <section class="contact section" id="contact" aria-label="Contact section">
+      <div class="container">
+        <div class="contact-hero-head reveal">
+          <span class="section-index">[ 06 // INITIATE CONTACT ]</span>
+          <h2 class="contact-big-heading">LET'S BUILD SOMETHING <span class="text-neon">GREAT</span></h2>
+          <p class="contact-lead">
+            Have a project idea, internship opportunity, or collaboration in mind? Drop a message or connect directly.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Contact Channels -->
+          <div class="contact-channels reveal">
+            <div class="channel-card spotlight-card">
+              <div class="channel-icon">
+                <i class="fas fa-envelope" aria-hidden="true"></i>
+              </div>
+              <div class="channel-info">
+                <span class="channel-label">EMAIL</span>
+                <a href="mailto:maaz@email.com" class="channel-value">maaz@email.com</a>
+              </div>
+              <button type="button" class="copy-btn" id="copyEmailBtn" data-email="maaz@email.com" aria-label="Copy email address" data-cursor="COPY">
+                <i class="far fa-copy" aria-hidden="true"></i>
+                <span>Copy</span>
+              </button>
+            </div>
+
+            <a href="https://github.com/maaz-ahmad06" target="_blank" rel="noopener noreferrer" class="channel-card spotlight-card" data-cursor="OPEN">
+              <div class="channel-icon">
+                <i class="fab fa-github" aria-hidden="true"></i>
+              </div>
+              <div class="channel-info">
+                <span class="channel-label">GITHUB</span>
+                <span class="channel-value">github.com/maaz-ahmad06</span>
+              </div>
+              <span class="channel-arrow"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/maaztahmad" target="_blank" rel="noopener noreferrer" class="channel-card spotlight-card" data-cursor="OPEN">
+              <div class="channel-icon">
+                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+              </div>
+              <div class="channel-info">
+                <span class="channel-label">LINKEDIN</span>
+                <span class="channel-value">linkedin.com/in/maaztahmad</span>
+              </div>
+              <span class="channel-arrow"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+            </a>
+
+            <div class="availability-box">
+              <div class="avail-header">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>CURRENTLY AVAILABLE FOR</span>
+              </div>
+              <p>Junior Web Developer roles, Frontend Internships, and creative freelance web projects.</p>
+            </div>
+          </div>
+
+          <!-- Modern Contact Form -->
+          <div class="contact-form-panel spotlight-card reveal">
+            <form class="contact-form" id="contactForm" novalidate aria-label="Contact form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name" class="form-label">YOUR NAME</label>
+                  <input type="text" id="name" name="name" class="form-input" placeholder="John Doe" autocomplete="name" required aria-required="true" />
+                  <span class="form-error" id="nameError" role="alert" aria-live="polite"></span>
+                </div>
+                <div class="form-group">
+                  <label for="email" class="form-label">EMAIL ADDRESS</label>
+                  <input type="email" id="email" name="email" class="form-input" placeholder="you@example.com" autocomplete="email" required aria-required="true" />
+                  <span class="form-error" id="emailError" role="alert" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="subject" class="form-label">SUBJECT</label>
+                <input type="text" id="subject" name="subject" class="form-input" placeholder="Project inquiry or collaboration" required aria-required="true" />
+                <span class="form-error" id="subjectError" role="alert" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="message" class="form-label">MESSAGE</label>
+                <textarea id="message" name="message" class="form-input form-textarea" placeholder="Tell me about your idea, timeline, or opportunity..." rows="5" required aria-required="true"></textarea>
+                <span class="form-error" id="messageError" role="alert" aria-live="polite"></span>
+              </div>
+
+              <button type="submit" class="btn btn-neon btn-full magnetic" id="submitBtn" data-cursor="SEND">
+                <span class="btn-text">Send Message</span>
+                <i class="fas fa-paper-plane" aria-hidden="true"></i>
+              </button>
+
+              <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+                <div class="form-success-content">
+                  <i class="fas fa-check-circle" aria-hidden="true"></i>
+                  <div>
+                    <strong>Message received!</strong>
+                    <span>Thanks for reaching out. I'll get back to you shortly.</span>
+                  </div>
+                </div>
+                <a href="mailto:maaz@email.com" id="mailtoFallbackLink" class="mailto-fallback">Open in Mail App &rarr;</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
 
   <!-- ===== FOOTER ===== -->
   <footer class="footer" role="contentinfo">
     <div class="container">
-      <div class="footer-top">
-        <a href="#home" class="nav-logo footer-logo" aria-label="Go to top">
-          <span class="logo-bracket">&lt;</span>Maaz<span class="logo-dot">.</span>dev<span class="logo-bracket">/&gt;</span>
-        </a>
-        <p class="footer-tagline">Learning &bull; Building &bull; Growing</p>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="nav-logo" data-cursor="TOP">
+            <span class="brand-bracket">&lt;</span>MAAZ<span class="brand-accent">.DEV</span><span class="brand-bracket">/&gt;</span>
+          </a>
+          <p>Software Engineer &amp; Creative Web Developer crafting dark, bold, responsive digital experiences.</p>
+        </div>
+
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#journey">Journey</a>
+          <a href="#contact">Contact</a>
+        </div>
+
         <div class="footer-socials">
-          <a href="https://github.com/maaz-ahmad06/" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
-            <i class="fab fa-github" aria-hidden="true"></i>
-          </a>
-          <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
-            <i class="fab fa-linkedin-in" aria-hidden="true"></i>
-          </a>
-          <a href="mailto:maaz@email.com" aria-label="Email">
-            <i class="fas fa-envelope" aria-hidden="true"></i>
-          </a>
-          <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Twitter Profile">
-            <i class="fab fa-twitter" aria-hidden="true"></i>
-          </a>
+          <a href="https://github.com/maaz-ahmad06" target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-cursor="GITHUB"><i class="fab fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/maaztahmad" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-cursor="LINKEDIN"><i class="fab fa-linkedin-in"></i></a>
+          <a href="mailto:maaz@email.com" aria-label="Email" data-cursor="EMAIL"><i class="fas fa-envelope"></i></a>
         </div>
       </div>
-      <div class="footer-nav">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
-      </div>
+
       <div class="footer-bottom">
-        <p>&copy; <span id="year"></span> Maaz Ahmad. All rights reserved.</p>
-        <p>Designed & Built with <i class="fas fa-heart" style="color:#ef4444;" aria-label="love"></i> using HTML, CSS & JS</p>
+        <p>&copy; <span id="year"></span> Maaz Ahmad. Engineered with HTML5, CSS3 &amp; JavaScript.</p>
+        <p class="footer-mono">BUILT FOR PERFORMANCE &amp; MOTION</p>
       </div>
     </div>
   </footer>
 
+  <!-- Interactive Project Live Preview Modal -->
+  <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close project preview" data-cursor="CLOSE">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+      <div class="modal-media">
+        <img src="" alt="" id="modalImg" />
+      </div>
+      <div class="modal-body">
+        <div class="modal-meta">
+          <span class="modal-badge" id="modalBadge"></span>
+          <span class="modal-code" id="modalCode"></span>
+        </div>
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-highlights">
+          <h4>KEY ENGINEERING HIGHLIGHTS</h4>
+          <ul id="modalHighlights"></ul>
+        </div>
+        <div class="modal-tags" id="modalTags"></div>
+        <div class="modal-actions">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-neon" id="modalGithubBtn" data-cursor="GITHUB">
+            <i class="fab fa-github" aria-hidden="true"></i>
+            <span>View Repository &amp; Source</span>
+          </a>
+          <button type="button" class="btn btn-outline-neon" id="modalCloseBtn">Close Preview</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Back to Top Button -->
-  <button class="back-to-top" id="backToTop" aria-label="Back to top">
-    <i class="fas fa-chevron-up" aria-hidden="true"></i>
+  <button class="back-to-top" id="backToTop" aria-label="Back to top" data-cursor="TOP">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
   </button>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Main Script -->
   <script src="script.js"></script>
